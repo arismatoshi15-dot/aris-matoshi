@@ -1,0 +1,21 @@
+flowchart TD
+ A([Fillimi]) --> B[Lexo të dhënat nga localStorage]
+ B --> C{A ka të dhëna?}
+ C -- Jo --> D[Ngarko destinacionet fillestare]
+ C -- Po --> E[Shfaq listën]
+ D --> E
+ E --> F[Lexo kërkimin dhe filtrat]
+ F --> G{Ka destinacione për kontroll?}
+ G -- Po --> H{Përputhet me kërkimin dhe filtrat?}
+ H -- Po --> I[Shfaq kartelën]
+ H -- Jo --> J[Kalo te destinacioni tjetër]
+ I --> J
+ J --> G
+ G -- Jo --> K{U dërgua formulari?}
+ K -- Jo --> L([Prit veprimin tjetër])
+ K -- Po --> M{Të dhënat janë valide?}
+ M -- Jo --> N[Shfaq gabimin]
+ M -- Po --> O[Shto ose përditëso]
+ O --> P[Ruaj në localStorage]
+ P --> E
+ N --> L

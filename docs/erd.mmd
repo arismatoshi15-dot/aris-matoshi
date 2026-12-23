@@ -1,0 +1,30 @@
+erDiagram
+ REGIONS ||--o{ DESTINATIONS : contains
+ CATEGORIES ||--o{ DESTINATIONS : classifies
+ USERS ||--o{ FAVORITES : saves
+ DESTINATIONS ||--o{ FAVORITES : receives
+ REGIONS {
+   int region_id PK
+   varchar name UK
+ }
+ CATEGORIES {
+   int category_id PK
+   varchar name UK
+ }
+ USERS {
+   int user_id PK
+   varchar display_name
+   varchar email UK
+ }
+ DESTINATIONS {
+   int destination_id PK
+   int region_id FK
+   int category_id FK
+   varchar name
+   varchar description
+   varchar image_url
+ }
+ FAVORITES {
+   int user_id PK,FK
+   int destination_id PK,FK
+ }

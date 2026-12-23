@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore Kosovo - udhëzues për destinacionet turistike në Kosovë.">
+  <title>Explore Kosovo | Turizmi në Kosovë</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<header class="header">
+  <a class="logo" href="#ballina"><span class="logo-icon">EK</span> Explore <b>Kosovo</b></a>
+  <nav aria-label="Navigimi kryesor">
+    <a href="#ballina">Ballina</a><a href="#destinacionet">Destinacionet</a>
+    <a href="#shto">Shto destinacion</a><a href="#rreth">Rreth projektit</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="ballina">
+    <div class="hero-inner">
+      <p class="eyebrow">UDHËZUES TURISTIK • KOSOVË</p>
+      <h1>Zbulo bukurinë<br><span>e Kosovës.</span></h1>
+      <p class="hero-text">Nga malet madhështore te qytetet historike, zbulo vende të veçanta dhe planifiko aventurën tënde të radhës.</p>
+      <a class="button button-light" href="#destinacionet">Eksploro destinacionet <span>→</span></a>
+    </div>
+    <div class="hero-caption">Udhëtimi yt i ardhshëm fillon këtu.</div>
+  </section>
+
+  <section class="intro wrap" id="rreth">
+    <div><p class="eyebrow">MIRË SE VINI</p><h2>Një vend i vogël,<br><span>shumë për të përjetuar.</span></h2></div>
+    <p>Explore Kosovo është një aplikacion informues për turizmin në Kosovë. Këtu mund të shikosh destinacione, të kërkosh sipas emrit, të filtrosh sipas rajonit dhe llojit, si dhe të ruash vendet e preferuara.</p>
+  </section>
+
+  <section class="stats wrap" aria-label="Statistikat">
+    <article><strong id="total-count">0</strong><span>Destinacione</span></article>
+    <article><strong id="region-count">0</strong><span>Rajone</span></article>
+    <article><strong id="favorite-count">0</strong><span>Të preferuara</span></article>
+  </section>
+
+  <section class="wrap destinations" id="destinacionet">
+    <div class="section-title"><div><p class="eyebrow">GJEJ VENDIN TËND</p><h2>Destinacionet <span>kryesore</span></h2></div><p>Filtro listën ose kërko një vend që dëshiron ta vizitosh.</p></div>
+    <div class="filters">
+      <label class="search"><span aria-hidden="true">⌕</span><span class="sr-only">Kërko</span><input id="search" type="search" placeholder="Kërko destinacion..."></label>
+      <label>Rajoni<select id="region"><option value="">Të gjitha rajonet</option><option>Prizren</option><option>Pejë</option><option>Prishtinë</option><option>Mitrovicë</option><option>Gjakovë</option><option>Ferizaj</option></select></label>
+      <label>Lloji<select id="type"><option value="">Të gjitha llojet</option><option>Natyrë</option><option>Kulturë</option><option>Qytet</option></select></label>
+      <label class="favorite-filter"><input id="only-favorites" type="checkbox"> Vetëm të preferuarat</label>
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div class="cards" id="destination-list"></div>
+    <p class="empty" id="empty" hidden>Nuk u gjet asnjë rezultat. Ndrysho filtrat dhe provo përsëri.</p>
+  </section>
+
+  <section class="add-area" id="shto">
+    <div class="wrap add-grid">
+      <div><p class="eyebrow">KONTRIBUO NË UDHËZUES</p><h2>Shto një <span>destinacion</span></h2>
+        <p class="muted">Plotëso formularin për të shtuar një vend të ri. Mund t'i ndryshosh ose t'i fshish destinacionet e shtuara.</p>
+        <div class="notice"><b>Si ruhen të dhënat?</b><br>Ky version demonstrues i ruan të dhënat në shfletuesin tënd përmes localStorage. Nuk ka server aktiv.</div>
+      </div>
+      <form id="destination-form" class="form-card">
+        <input id="edit-id" type="hidden">
+        <label for="name">Emri i destinacionit</label><input id="name" required minlength="2" maxlength="60" placeholder="p.sh. Ujëvara e Mirushës">
+        <label for="place-region">Rajoni</label><select id="place-region" required><option value="">Zgjedh rajonin</option><option>Prizren</option><option>Pejë</option><option>Prishtinë</option><option>Mitrovicë</option><option>Gjakovë</option><option>Ferizaj</option></select>
+        <label for="place-type">Lloji</label><select id="place-type" required><option value="">Zgjedh llojin</option><option>Natyrë</option><option>Kulturë</option><option>Qytet</option></select>
+        <label for="description">Përshkrimi</label><textarea id="description" required minlength="10" maxlength="240" rows="3" placeholder="Përshkruaje vendin me pak fjali..."></textarea>
+        <label for="image">Lidhja e fotografisë (opsionale)</label><input id="image" type="url" placeholder="https://...">
+        <div class="form-actions"><button class="button" id="save-button" type="submit">Ruaj destinacionin</button><button class="cancel" id="cancel" type="button" hidden>Anulo</button></div>
+        <p class="message" id="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><a class="logo footer-logo" href="#ballina"><span class="logo-icon">EK</span> Explore <b>Kosovo</b></a><p>Projekt shkollor • 2026</p><a href="#ballina">Kthehu lart ↑</a></div></footer>
+</body>
+</html>
